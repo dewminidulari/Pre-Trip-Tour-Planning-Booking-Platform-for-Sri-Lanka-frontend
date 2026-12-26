@@ -71,18 +71,10 @@ export default function EmployeeRegisterPage() {
               your dashboard.
             </p>
           </div>
-
-          <div className="auth-role-badges">
-            <span className="auth-role-pill">Hotel Manager</span>
-            <span className="auth-role-pill">Transport Employee</span>
-          </div>
         </div>
 
         <div className="auth-form-panel">
           <h4 className="auth-form-title">Employee Registration</h4>
-          <p className="auth-form-subtitle">
-            Accounts require Super Admin approval before first sign-in.
-          </p>
 
           {error && <div className="auth-error">{error}</div>}
           {success && <div className="auth-success">{success}</div>}

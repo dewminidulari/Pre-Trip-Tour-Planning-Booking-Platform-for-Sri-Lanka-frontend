@@ -59,10 +59,6 @@ export default function UserSignupPage() {
               and arrange transport across Sri Lanka.
             </p>
           </div>
-
-          <div className="auth-role-badges">
-            <span className="auth-role-pill">Instant Access</span>
-          </div>
         </div>
 
         <div className="auth-form-panel">

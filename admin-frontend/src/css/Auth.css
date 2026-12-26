@@ -7,7 +7,13 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
 }
 
 .auth-card {
@@ -163,7 +169,9 @@
   color: #14532d;
   font-size: 0.9rem;
   outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 .auth-field input::placeholder {
@@ -240,7 +248,8 @@
   align-items: center;
   justify-content: center;
   padding: 28px;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
 }
 
 /* Full-bleed background image + forest/yellow color grade (keeps your theme) */
@@ -251,11 +260,11 @@
   background:
     linear-gradient(
       145deg,
-      rgba(20, 83, 45, 0.72) 0%,
-      rgba(22, 101, 52, 0.56) 52%,
-      rgba(254, 240, 138, 0.28) 100%
+      rgba(20, 83, 45, 0.22) 0%,
+      rgba(22, 101, 52, 0.14) 55%,
+      rgba(254, 240, 138, 0.08) 100%
     ),
-    url("/images/auth-bg.jpg") center / cover no-repeat;
+    url("/images/signin-01.jpg") center / cover no-repeat;
   z-index: 0;
 }
 
@@ -285,9 +294,17 @@
   position: absolute;
   inset: -12px;
   background:
-    radial-gradient(circle at 20% 25%, rgba(254, 240, 138, 0.22), transparent 55%),
-    radial-gradient(circle at 85% 75%, rgba(22, 163, 74, 0.28), transparent 60%),
-    url("/images/auth-bg.jpg") center / cover no-repeat;
+    radial-gradient(
+      circle at 20% 25%,
+      rgba(254, 240, 138, 0.22),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 85% 75%,
+      rgba(22, 163, 74, 0.28),
+      transparent 60%
+    ),
+    url("/images/signin-01.jpg") center / cover no-repeat;
   filter: url(#ceylon-liquid-glass) blur(10px) brightness(0.95);
   opacity: 0.48;
   pointer-events: none;
@@ -450,7 +467,9 @@
   font-size: 0.92rem;
   outline: none;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  transition: border-color 0.18s ease, background-color 0.18s ease;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease;
 }
 
 .auth-field select option {
@@ -488,7 +507,9 @@
   box-shadow:
     0 12px 26px rgba(8, 34, 18, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  transition: transform 0.14s ease, filter 0.18s ease;
+  transition:
+    transform 0.14s ease,
+    filter 0.18s ease;
 }
 
 .auth-submit-btn:hover {

@@ -70,8 +70,7 @@ export default function LoginPage() {
           <div className="auth-brand-copy">
             <h3>Welcome back to Ceylon Compass.</h3>
             <p>
-              Sign in with your account to access your Sri Lankan trip planner,
-              hotel portal, transport module, or management console.
+              Sign in with your account to access your Sri Lankan trip planner.
             </p>
           </div>
         </div>
