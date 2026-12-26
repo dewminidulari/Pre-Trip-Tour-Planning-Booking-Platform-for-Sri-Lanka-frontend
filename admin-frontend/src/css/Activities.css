@@ -1,0 +1,59 @@
+.act-price {
+  color: #14532d;
+  font-weight: 700;
+}
+
+.act-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  color: #4d7c0f;
+}
+
+.act-duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.act-difficulty {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.act-difficulty.easy {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.act-difficulty.moderate {
+  background: #fef08a;
+  color: #854d0e;
+}
+
+.act-difficulty.hard {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.act-desc {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #3f6212;
+  line-height: 1.4;
+}
+
+.act-textarea {
+  border: 1px solid #bef264;
+  background: #fefce8;
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: #14532d;
+  font-size: 0.9rem;
+  outline: none;
+  resize: vertical;
+  font-family: inherit;
+}

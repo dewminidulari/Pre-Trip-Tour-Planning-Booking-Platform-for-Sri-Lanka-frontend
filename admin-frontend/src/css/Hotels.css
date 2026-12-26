@@ -1,0 +1,65 @@
+.hotel-price {
+  color: #14532d;
+  font-weight: 700;
+}
+
+.hotel-rating-rooms {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.83rem;
+  color: #4d7c0f;
+}
+
+.hotel-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #a16207;
+  font-weight: 700;
+}
+
+.hotel-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hotel-tag {
+  background: #fef9c3;
+  color: #3f6212;
+  border: 1px solid #d9f99d;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.hotel-amenities-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hotel-amenity-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hotel-chip-btn {
+  border: 1px solid #bef264;
+  background: #fefce8;
+  color: #3f6212;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hotel-chip-btn.active {
+  background: #14532d;
+  color: #fefce8;
+  border-color: #14532d;
+}
