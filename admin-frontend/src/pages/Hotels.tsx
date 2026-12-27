@@ -31,6 +31,17 @@ const initialHotels: Hotel[] = [
     availableRooms: 8,
     distanceLabel: "1.2 km away",
     amenities: ["Free Wi-Fi", "Pool", "Breakfast"],
+    rooms: [
+      {
+        id: "RM-01",
+        name: "Deluxe Rock View",
+        maxGuests: 2,
+        bedType: "1 King Bed",
+        pricePerNightUsd: 110,
+        count: 8,
+        facilities: ["AC", "Private Balcony", "Safe"],
+      },
+    ],
     status: "Available",
     images: ["/images/hotel-sigiriya.jpg"],
   },
@@ -45,6 +56,17 @@ const initialHotels: Hotel[] = [
     availableRooms: 4,
     distanceLabel: "2.0 km away",
     amenities: ["Free Wi-Fi", "Pool", "Airport Shuttle"],
+    rooms: [
+      {
+        id: "RM-02",
+        name: "Garden Chalet",
+        maxGuests: 2,
+        bedType: "1 King Bed",
+        pricePerNightUsd: 240,
+        count: 4,
+        facilities: ["AC", "Private Balcony", "Mountain View", "Bathtub"],
+      },
+    ],
     status: "Available",
     images: ["/images/98-acres.jpg"],
   },
@@ -83,6 +105,19 @@ export default function Hotels() {
       "Unknown Destination";
     const images =
       values.images.length > 0 ? values.images : [HOTEL_FALLBACK_IMAGE];
+    const rooms = values.rooms ?? [];
+
+    const computedPrice =
+      rooms.length > 0
+        ? Math.min(
+            ...rooms.map((r) => Math.max(0, Number(r.pricePerNightUsd) || 0)),
+          )
+        : Math.max(0, Number(values.pricePerNightUsd) || 0);
+
+    const computedRooms =
+      rooms.length > 0
+        ? rooms.reduce((sum, r) => sum + Math.max(0, Number(r.count) || 0), 0)
+        : Math.max(0, Number(values.availableRooms) || 0);
 
     if (editingId) {
       setHotels((prev) =>
@@ -95,14 +130,12 @@ export default function Hotels() {
                 destinationName: destName,
                 type: values.type,
                 starRating: Number(values.starRating) || 4,
-                pricePerNightUsd: Math.max(
-                  0,
-                  Number(values.pricePerNightUsd) || 0,
-                ),
-                availableRooms: Math.max(0, Number(values.availableRooms) || 0),
+                pricePerNightUsd: computedPrice,
+                availableRooms: computedRooms,
                 distanceLabel:
                   values.distanceLabel.trim() || "Near destination",
                 amenities: values.amenities,
+                rooms,
                 status: values.status,
                 images,
               }
@@ -117,10 +150,11 @@ export default function Hotels() {
         destinationName: destName,
         type: values.type,
         starRating: Number(values.starRating) || 4,
-        pricePerNightUsd: Math.max(0, Number(values.pricePerNightUsd) || 0),
-        availableRooms: Math.max(0, Number(values.availableRooms) || 0),
+        pricePerNightUsd: computedPrice,
+        availableRooms: computedRooms,
         distanceLabel: values.distanceLabel.trim() || "Near destination",
         amenities: values.amenities,
+        rooms,
         status: values.status,
         images,
       };
@@ -196,6 +230,7 @@ export default function Hotels() {
         {filtered.map((hotel) => {
           const isDisabled = hotel.status === "Disabled";
           const extraCount = Math.max(0, hotel.images.length - 1);
+          const rooms = hotel.rooms ?? [];
 
           return (
             <article
@@ -226,7 +261,7 @@ export default function Hotels() {
                 <div className="dest-meta">
                   <span>{hotel.type}</span>
                   <span className="hotel-price">
-                    ${hotel.pricePerNightUsd} / night
+                    From ${hotel.pricePerNightUsd} / night
                   </span>
                 </div>
                 <h5>{hotel.name}</h5>
@@ -247,6 +282,20 @@ export default function Hotels() {
                     </span>
                   ))}
                 </div>
+                {rooms.length > 0 && (
+                  <div className="hotel-tags">
+                    {rooms.slice(0, 2).map((r) => (
+                      <span key={r.id} className="hotel-tag">
+                        {r.name} (${r.pricePerNightUsd})
+                      </span>
+                    ))}
+                    {rooms.length > 2 && (
+                      <span className="hotel-tag">
+                        +{rooms.length - 2} more rooms
+                      </span>
+                    )}
+                  </div>
+                )}
                 <div className="dest-actions">
                   <button
                     type="button"

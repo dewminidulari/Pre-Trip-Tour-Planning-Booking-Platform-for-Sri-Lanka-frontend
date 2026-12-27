@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
+import { ADMIN_TOKEN_KEY, loginAdmin } from "../services/adminAuthApi";
 import "../css/Auth.css";
 
 export default function LoginPage() {
@@ -16,40 +18,64 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      const response = await fetch("http://localhost:8080/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      });
+      const data = await loginAdmin(email.trim(), password);
+      const payload = data?.data ?? data;
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        setError(data.message || "Invalid email or password.");
+      if (!payload?.token) {
+        setError("Login succeeded, but no token was returned.");
         return;
       }
 
-      // Save auth session
-      localStorage.setItem("token", data.token);
-      localStorage.setItem("userRole", data.role);
-      localStorage.setItem("userName", data.name);
+      localStorage.setItem(ADMIN_TOKEN_KEY, payload.token);
+      localStorage.setItem("token", payload.token);
+      localStorage.setItem("userRole", payload.role ?? "");
+      localStorage.setItem("userName", payload.name ?? "");
+      localStorage.setItem(
+        "ceyloncompass_admin_user",
+        JSON.stringify({
+          id: payload.id,
+          name: payload.name,
+          email: payload.email,
+          role: payload.role,
+          approved: payload.approved,
+          active: payload.active,
+        }),
+      );
 
-      // Role-based redirect
-      if (data.role === "SUPER_ADMIN") {
+      if (payload.role === "SUPER_ADMIN") {
         navigate("/admin/dashboard");
-      } else if (data.role === "HOTEL_MANAGER") {
+      } else if (payload.role === "HOTEL_MANAGER") {
         navigate("/admin/hotels");
-      } else if (data.role === "TRANSPORT_EMPLOYEE") {
+      } else if (payload.role === "TRANSPORT_EMPLOYEE") {
         navigate("/admin/transport");
-      } else if (data.role === "ACTIVITY_MANAGER") {
+      } else if (payload.role === "ACTIVITY_MANAGER") {
         navigate("/admin/activities");
       } else {
         navigate("/home");
       }
-    } catch {
-      setError(
-        "Cannot reach the server. Please ensure the backend is running.",
-      );
+    } catch (err) {
+      if (axios.isAxiosError(err)) {
+        const status = err.response?.status;
+        const backendMsg = err.response?.data?.message;
+
+        if (!err.response) {
+          setError(
+            "Cannot reach the server. Check that admin-side-service (8081) is running and CORS allows http://localhost:5173.",
+          );
+        } else if (status === 409) {
+          setError(backendMsg || "Account is pending Super Admin approval.");
+        } else if (status === 401 || status === 403) {
+          localStorage.removeItem(ADMIN_TOKEN_KEY);
+          localStorage.removeItem("token");
+          setError(backendMsg || "Invalid email or password.");
+        } else {
+          setError(backendMsg || "Sign in failed. Please try again.");
+        }
+      } else {
+        setError(
+          "Cannot reach the server. Please ensure the backend is running.",
+        );
+      }
     } finally {
       setLoading(false);
     }
