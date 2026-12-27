@@ -5,12 +5,14 @@ import {
   type SyntheticEvent,
 } from "react";
 import { FiX } from "react-icons/fi";
+import HotelRoomsEditor from "./HotelRoomsEditor";
 import {
   AMENITY_OPTIONS,
   DESTINATION_OPTIONS,
   HOTEL_FALLBACK_IMAGE,
   type Hotel,
   type HotelFormValues,
+  type HotelRoom,
   type HotelType,
 } from "../../types/hotel";
 
@@ -30,6 +32,7 @@ const emptyForm: HotelFormValues = {
   availableRooms: "5",
   distanceLabel: "",
   amenities: ["Free Wi-Fi"],
+  rooms: [],
   status: "Draft",
   imageInput: "",
   images: [],
@@ -61,10 +64,11 @@ export default function HotelFormModal({
         pricePerNightUsd: String(hotel.pricePerNightUsd),
         availableRooms: String(hotel.availableRooms),
         distanceLabel: hotel.distanceLabel,
-        amenities: hotel.amenities,
+        amenities: hotel.amenities ?? [],
+        rooms: hotel.rooms ?? [],
         status: hotel.status === "Disabled" ? "Draft" : hotel.status,
         imageInput: "",
-        images: hotel.images.slice(0, 3),
+        images: (hotel.images ?? []).slice(0, 3),
       });
     } else {
       setForm(emptyForm);
@@ -80,6 +84,27 @@ export default function HotelFormModal({
         ? prev.amenities.filter((a) => a !== amenity)
         : [...prev.amenities, amenity],
     }));
+  };
+
+  const handleRoomsChange = (rooms: HotelRoom[]) => {
+    setForm((prev) => {
+      if (rooms.length === 0) {
+        return { ...prev, rooms };
+      }
+      const startingPrice = Math.min(
+        ...rooms.map((r) => Math.max(0, Number(r.pricePerNightUsd) || 0)),
+      );
+      const totalRooms = rooms.reduce(
+        (sum, r) => sum + Math.max(0, Number(r.count) || 0),
+        0,
+      );
+      return {
+        ...prev,
+        rooms,
+        pricePerNightUsd: String(startingPrice),
+        availableRooms: String(totalRooms),
+      };
+    });
   };
 
   const handleAddImage = () => {
@@ -256,6 +281,8 @@ export default function HotelFormModal({
               })}
             </div>
           </div>
+
+          <HotelRoomsEditor rooms={form.rooms} onChange={handleRoomsChange} />
 
           <div className="dest-images-field">
             <label>Images ({form.images.length}/3)</label>

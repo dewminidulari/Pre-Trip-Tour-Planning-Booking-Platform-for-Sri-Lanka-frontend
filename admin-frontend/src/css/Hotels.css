@@ -63,3 +63,155 @@
   color: #fefce8;
   border-color: #14532d;
 }
+
+.hotel-rooms-box,
+.hotel-rooms-box *,
+.hotel-room-draft,
+.hotel-room-draft * {
+  box-sizing: border-box;
+}
+
+.hotel-rooms-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #d9f99d;
+  border-radius: 12px;
+  background: #fefce8;
+  overflow: hidden;
+}
+
+.hotel-rooms-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hotel-rooms-title,
+.hotel-room-subtitle {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #14532d;
+}
+
+.hotel-room-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hotel-room-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #fffef5;
+  border: 1px solid #bef264;
+  border-radius: 10px;
+  min-width: 0;
+}
+
+.hotel-room-item-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.hotel-room-meta {
+  font-size: 0.78rem;
+  color: #4d7c0f;
+  margin: 2px 0 6px;
+}
+
+.hotel-room-remove {
+  flex: 0 0 auto;
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+  border-radius: 8px;
+  padding: 6px 8px;
+  cursor: pointer;
+}
+
+.hotel-room-draft {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.hotel-room-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.hotel-room-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.hotel-room-field span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #3f6212;
+}
+
+.hotel-room-field input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #bef264;
+  background: #fffef5;
+  border-radius: 8px;
+  padding: 8px 10px;
+  color: #14532d;
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.hotel-room-field-span {
+  grid-column: 1 / -1;
+}
+
+.hotel-room-facilities-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hotel-add-room-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: #14532d;
+  color: #fefce8;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hotel-add-room-btn:hover:not(:disabled) {
+  background: #166534;
+}
+
+.hotel-add-room-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 540px) {
+  .hotel-room-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,12 +1,15 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import axios from "axios";
+import { registerEmployee } from "../services/adminAuthApi";
 import "../css/Auth.css";
 
-type EmployeeRole = "HOTEL_MANAGER" | "TRANSPORT_MANAGER";
+type EmployeeRole = "HOTEL_MANAGER" | "TRANSPORT_EMPLOYEE" | "ACTIVITY_MANAGER";
 
 export default function EmployeeRegisterPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [role, setRole] = useState<EmployeeRole>("HOTEL_MANAGER");
   const [error, setError] = useState("");
@@ -20,32 +23,32 @@ export default function EmployeeRegisterPage() {
     setLoading(true);
 
     try {
-      const response = await fetch(
-        "http://localhost:8080/api/auth/employee-register",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name, email, password, role }),
-        },
-      );
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        setError(data.message || "Employee registration failed.");
-        return;
-      }
+      const data = await registerEmployee({
+        name: name.trim(),
+        email: email.trim(),
+        phone: phone.trim(),
+        password,
+        role,
+      });
 
       setSuccess(
-        "Registration submitted! Your account is pending Super Admin approval.",
+        data?.message ||
+          "Registration submitted! Your account is pending Super Admin approval.",
       );
       setName("");
       setEmail("");
+      setPhone("");
       setPassword("");
-    } catch {
-      setError(
-        "Cannot reach the server. Please ensure the backend is running.",
-      );
+    } catch (err) {
+      if (axios.isAxiosError(err)) {
+        setError(
+          err.response?.data?.message || "Employee registration failed.",
+        );
+      } else {
+        setError(
+          "Cannot reach the server. Please ensure the backend is running.",
+        );
+      }
     } finally {
       setLoading(false);
     }
@@ -99,6 +102,17 @@ export default function EmployeeRegisterPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="employee@ceyloncompass.lk"
+              />
+            </div>
+
+            <div className="auth-field">
+              <label>Phone Number</label>
+              <input
+                type="tel"
+                required
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="+94771234567"
               />
             </div>
 

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
+import { ADMIN_TOKEN_KEY } from "../services/adminAuthApi";
 
 export type AppRole =
   | "USER"
@@ -13,24 +14,42 @@ interface RoleRouteProps {
   children: ReactNode;
 }
 
+function getDefaultRouteForRole(role: AppRole | null): string {
+  switch (role) {
+    case "SUPER_ADMIN":
+      return "/admin/dashboard";
+    case "HOTEL_MANAGER":
+      return "/admin/hotels";
+    case "TRANSPORT_EMPLOYEE":
+      return "/admin/transport";
+    case "ACTIVITY_MANAGER":
+      return "/admin/activities";
+    case "USER":
+      return "/home";
+    default:
+      return "/login";
+  }
+}
+
 export default function RoleRoute({ allowedRoles, children }: RoleRouteProps) {
-  const token = localStorage.getItem("token");
+  const location = useLocation();
+
+  const token =
+    localStorage.getItem("token") || localStorage.getItem(ADMIN_TOKEN_KEY);
   const role = localStorage.getItem("userRole") as AppRole | null;
 
   if (!token) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/login" state={{ from: location.pathname }} replace />;
   }
 
   if (!role || !allowedRoles.includes(role)) {
-    if (role === "SUPER_ADMIN")
-      return <Navigate to="/admin/dashboard" replace />;
-    if (role === "HOTEL_MANAGER")
-      return <Navigate to="/admin/hotels" replace />;
-    if (role === "TRANSPORT_EMPLOYEE")
-      return <Navigate to="/admin/transport" replace />;
-    if (role === "ACTIVITY_MANAGER")
-      return <Navigate to="/admin/activities" replace />;
-    return <Navigate to="/login" replace />;
+    const fallbackRoute = getDefaultRouteForRole(role);
+
+    if (fallbackRoute === location.pathname) {
+      return <Navigate to="/login" replace />;
+    }
+
+    return <Navigate to={fallbackRoute} replace />;
   }
 
   return <>{children}</>;

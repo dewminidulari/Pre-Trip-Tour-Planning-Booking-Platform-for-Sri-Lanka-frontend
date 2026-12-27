@@ -1,6 +1,21 @@
 export type HotelType = "Hotel" | "Resort" | "Villa" | "Boutique" | "Homestay";
 export type HotelStatus = "Available" | "Draft" | "Disabled";
 
+export interface DestinationOption {
+  id: string;
+  name: string;
+}
+
+export interface HotelRoom {
+  id: string;
+  name: string;
+  maxGuests: number;
+  bedType: string;
+  pricePerNightUsd: number;
+  count: number;
+  facilities: string[];
+}
+
 export interface Hotel {
   id: string;
   name: string;
@@ -8,10 +23,11 @@ export interface Hotel {
   destinationName: string;
   type: HotelType;
   starRating: number;
-  pricePerNightUsd: number;
-  availableRooms: number;
+  pricePerNightUsd: number; // Base / starting price
+  availableRooms: number;   // Total room count
   distanceLabel: string;
-  amenities: string[];
+  amenities: string[];      // Property-level amenities
+  rooms: HotelRoom[];       // Room types & room-specific facilities
   status: HotelStatus;
   images: string[];
 }
@@ -25,6 +41,7 @@ export interface HotelFormValues {
   availableRooms: string;
   distanceLabel: string;
   amenities: string[];
+  rooms: HotelRoom[];
   status: Exclude<HotelStatus, "Disabled">;
   imageInput: string;
   images: string[];
@@ -39,11 +56,22 @@ export const AMENITY_OPTIONS = [
   "Parking",
 ];
 
-// Later replace with destinations fetched from your Spring Boot backend
-export const DESTINATION_OPTIONS = [
+export const ROOM_FACILITY_OPTIONS = [
+  "AC",
+  "Private Balcony",
+  "Sea View",
+  "Mountain View",
+  "Bathtub",
+  "Mini Bar",
+  "Safe",
+];
+
+// Replace with destinations from your Spring Boot /api/admin/destinations endpoint when wiring APIs
+export const DESTINATION_OPTIONS: DestinationOption[] = [
   { id: "DST-01", name: "Sigiriya Lion Rock" },
   { id: "DST-02", name: "Ella & Nine Arches" },
   { id: "DST-03", name: "Galle Dutch Fort" },
+  { id: "DST-04", name: "Mirissa Beach" },
 ];
 
 export const HOTEL_FALLBACK_IMAGE =
